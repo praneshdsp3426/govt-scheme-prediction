@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GovScheme Predictor</title>
+<style>
+:root{--bg:#f3f5f8;--sf:#fff;--alt:#f8fafc;--bd:#e2e8f0;--tx:#0f172a;--mu:#475569;--pr:#1e3a8a;--ok:#059669;--wn:#d97706;--no:#dc2626;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Sans Tamil","Latha",sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:14px 22px;border-bottom:3px solid #f59e0b}
+.hin{max-width:1400px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:1.2rem}.sub{font-size:.8rem;color:#cbd5e1;margin:0}
+.hr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.hb{cursor:pointer;color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:6px 11px;font-size:.82rem;font-weight:600}
+.hb.on{background:#f59e0b;color:#0f172a;border-color:#f59e0b}
+.wrap{max-width:1400px;margin:18px auto;padding:0 18px 30px;display:grid;grid-template-columns:360px 1fr;gap:18px;align-items:start}
+@media(max-width:1000px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.ch{padding:12px 16px;background:var(--alt);border-bottom:1px solid var(--bd);font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.cb{padding:14px 16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px 11px}.full{grid-column:1/-1}
+label{font-size:.76rem;font-weight:600;color:var(--mu);display:block;margin-bottom:3px}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;padding:8px 9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;font-size:.87rem}
+textarea{min-height:74px;resize:vertical}
+:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.chk{display:inline-flex;gap:5px;align-items:center;font-size:.8rem;margin:0 10px 4px 0;font-weight:500;color:var(--tx)}
+.btn{width:100%;padding:10px;border:0;border-radius:9px;background:var(--pr);color:#fff;font-weight:700;cursor:pointer;font-size:.9rem}
+.btn:hover{background:#172554}.btn.sm{width:auto;padding:8px 16px}
+.chip{font-size:.74rem;font-weight:600;padding:4px 9px;border-radius:99px;border:1px solid #cbd5e1;background:var(--alt);cursor:pointer;margin:0 4px 5px 0}
+.chip:hover{border-color:var(--pr);color:var(--pr)}
+.tabs{display:flex;gap:4px;padding:8px 12px 0;background:var(--alt);border-bottom:1px solid var(--bd);overflow-x:auto}
+.tab{padding:9px 13px;border:0;border-bottom:2px solid transparent;background:none;font-weight:600;font-size:.85rem;color:var(--mu);cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--pr);border-color:var(--pr);background:#fff;border-radius:8px 8px 0 0}
+.panel{display:none;padding:16px}.panel.on{display:block}
+.syn{background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:13px 15px;margin-bottom:16px;font-size:.88rem}
+.syn b.t{color:var(--pr)}
+.note{font-size:.77rem;color:#64748b;margin:4px 0}
+.sc{border:1px solid var(--bd);border-radius:11px;padding:14px 15px;margin-bottom:13px}
+.sc h3{margin:0;font-size:1rem}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--alt);border:1px solid var(--bd);color:var(--mu);margin-right:4px}
+.st{padding:4px 10px;border-radius:8px;font-size:.78rem;font-weight:700;height:fit-content}
+.hi{background:#ecfdf5;color:#065f46}.md{background:#fffbeb;color:#92400e}.lo{background:#fef2f2;color:#991b1b}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:9px 0;padding:8px 10px;background:var(--alt);border:1px solid var(--bd);border-radius:8px}
+@media(max-width:640px){.bars{grid-template-columns:1fr}}
+.bl{font-size:.7rem;color:#64748b;display:flex;justify-content:space-between;font-weight:600}
+.tr{height:6px;background:#e2e8f0;border-radius:9px;margin-top:3px;overflow:hidden}.tr i{display:block;height:100%;background:var(--pr)}
+.rs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+@media(max-width:720px){.rs{grid-template-columns:1fr}}
+.rb{font-size:.8rem;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--alt)}
+.rb b{display:block;font-size:.74rem;color:#64748b;margin-bottom:3px}.rb ul{margin:0 0 0 16px;padding:0}
+.cite{font-family:var(--mono);font-size:.7rem;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:5px;padding:1px 6px;margin-right:4px}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:430px;overflow:auto;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--alt);margin-bottom:10px}
+.m{max-width:88%;padding:9px 12px;border-radius:10px;font-size:.86rem}
+.m.u{align-self:flex-end;background:var(--pr);color:#fff}.m.b{align-self:flex-start;background:#fff;border:1px solid var(--bd)}
+.cc{border:1px solid var(--bd);border-radius:9px;padding:10px 12px;margin-bottom:9px}
+.cc p{margin:4px 0 0;font-size:.82rem;color:var(--mu)}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:9px;font:.76rem var(--mono);white-space:pre-wrap;max-height:300px;overflow:auto}
+details.set{background:var(--alt);border:1px solid var(--bd);border-radius:10px;margin:0 0 14px;padding:10px 14px}
+summary{cursor:pointer;font-weight:700;font-size:.88rem}
+.err{color:var(--no)}
+</style>
+</head>
+<body>
+<header><div class="hin">
+ <div><h1 data-i="title"></h1><p class="sub" data-i="sub"></p></div>
+ <div class="hr">
+  <span class="pill" id="modePill"></span>
+  <button class="hb" id="bEn">English</button><button class="hb" id="bTa">தமிழ்</button>
+ </div>
+</div></header>
+
+<main class="wrap">
+<aside class="card">
+ <div class="ch"><span data-i="prof"></span><span></span></div>
+ <div class="cb">
+  <div id="chips"></div>
+  <form id="pf"><div class="g2">
+   <div><label for="age" data-i="age"></label><input type="number" id="age" min="0" max="110" value="28"></div>
+   <div><label for="gender" data-i="gender"></label><select id="gender"></select></div>
+   <div><label for="income" data-i="income"></label><input type="number" id="income" min="0" step="10000" value="180000"></div>
+   <div><label for="occ" data-i="occ"></label><select id="occ"></select></div>
+   <div><label for="cat" data-i="cat"></label><select id="cat"></select></div>
+   <div><label for="res" data-i="res"></label><select id="res"></select></div>
+   <div class="full" id="flags"></div>
+   <div class="full"><label for="q" data-i="need"></label><textarea id="q"></textarea></div>
+   <div class="full"><button class="btn" type="submit" data-i="run"></button></div>
+  </div></form>
+ </div>
+</aside>
+
+<section class="card">
+ <div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-tab="chat" data-i="t2"></button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="pred" data-i="t1"></button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="insp" data-i="t3"></button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="kb" data-i="t4"></button>
+  <button class="tab" role="tab" aria-selected="false" data-tab="api" data-i="t5"></button>
+ </div>
+
+ <div class="panel" id="p-pred">
+  <div class="syn"><b class="t" data-i="syn"></b> <span class="note" id="lat"></span><div id="synOut" style="margin-top:6px"></div></div>
+  <div id="preds"></div>
+ </div>
+
+ <div class="panel on" id="p-chat">
+  <p class="note" data-i="chatHelp"></p>
+  <div class="chat" id="chatBox" aria-live="polite"></div>
+  <div id="chatChips"></div>
+  <form id="cf" style="display:flex;gap:8px"><input type="text" id="ci" required><button class="btn sm" data-i="send"></button></form>
+ </div>
+
+ <div class="panel" id="p-insp">
+  <b data-i="i1"></b><p class="note" data-i="i1n"></p><div class="cc" id="expQ" style="font:.8rem var(--mono)"></div>
+  <b data-i="i2"></b><div id="hits" style="margin-top:6px"></div>
+  <b data-i="i3"></b><pre id="promptBox" style="margin-top:6px"></pre>
+ </div>
+
+ <div class="panel" id="p-kb">
+  <div class="g2" style="align-items:start">
+   <form id="df" class="full"><div class="g2">
+    <div class="full"><label for="dn" data-i="dn"></label><input type="text" id="dn" required></div>
+    <div><label for="dinc" data-i="dinc"></label><input type="number" id="dinc" value="500000" min="0" step="10000"></div>
+    <div></div>
+    <div class="full"><label for="dt" data-i="dt"></label><textarea id="dt" rows="5" required></textarea></div>
+    <div class="full"><button class="btn" data-i="dadd"></button></div>
+   </div></form>
+   <div class="full"><b data-i="kbList"></b> (<span id="kbN">0</span>)<div id="kbL" style="max-height:300px;overflow:auto;margin-top:6px"></div></div>
+  </div>
+ </div>
+
+ <div class="panel" id="p-api">
+  <details class="set" open>
+   <summary data-i="apiT"></summary>
+   <p class="note" data-i="apiHelp"></p>
+   <div class="g2">
+    <div class="full"><label for="prov" data-i="prov"></label>
+     <select id="prov"><option value="local">Local (no API key) — TF-IDF + rules</option><option value="gemini">Google Gemini (embeddings + generation)</option><option value="openai">OpenAI-compatible (OpenAI / Groq / Ollama)</option></select></div>
+    <div class="full"><label for="key">API Key</label><input type="password" id="key" autocomplete="off" placeholder="AIza... / sk-..."></div>
+    <div class="full"><label for="base">Base URL (OpenAI-compatible)</label><input type="text" id="base" value="https://api.openai.com/v1"></div>
+    <div><label for="gm">Chat model</label><input type="text" id="gm" value="gpt-4o-mini"></div>
+    <div><label for="em">Embedding model</label><input type="text" id="em" value="text-embedding-3-small"></div>
+    <div class="full"><button class="btn sm" id="saveApi" type="button" data-i="save"></button> <span class="note" id="apiMsg"></span></div>
+   </div>
+  </details>
+ </div>
+</section>
+</main>
+
+<script>
+/* ============ 1. i18n ============ */
+let lang="en";
+const L=(en,ta)=>lang==="ta"?ta:en;
+const T={
+ en:{title:"GovScheme Predictor",sub:"Scheme eligibility finder",prof:"Citizen Profile",age:"Age",gender:"Gender",income:"Annual Family Income (₹)",occ:"Occupation",cat:"Social Category",res:"Area",need:"What help do you need?",run:"🔍 Predict Schemes",t1:"🎯 Predictions",t2:"💬 Ask / Chat",t3:"🔬 Retrieval Inspector",t4:"📚 Add Document",t5:"⚙️ API Settings",syn:"🤖 Answer (grounded in retrieved chunks)",chatHelp:"Ask about any scheme (eligibility, benefits, documents, how to apply), or just chat. Try the quick questions below.",send:"Send",i1:"1. Query expansion",i1n:"Profile + need are tokenised and expanded with synonyms (and embedded when an API key is set).",i2:"2. Retrieved chunks (hybrid score)",i3:"3. Augmented prompt sent to the generator",dn:"Scheme name",dinc:"Max income (₹, 0 = none)",dt:"Policy text (separate sections with blank lines)",dadd:"➕ Chunk & index",kbList:"Indexed schemes",apiT:"Generator & embedding settings",apiHelp:"No key = fully offline (TF-IDF retrieval + template answer). With a key = dense embeddings for retrieval and an LLM writes the answer in your chosen language. The key stays in memory only.",prov:"Provider",save:"Save & re-index",chatHi:"Hello! Ask me about any government scheme, or just say hi.",ph:"e.g., crop insurance, scholarship, business loan…"},
+ ta:{title:"அரசு திட்ட கணிப்பான்",sub:"திட்ட தகுதி கண்டறிதல்",prof:"குடிமகன் விவரம்",age:"வயது",gender:"பாலினம்",income:"ஆண்டு குடும்ப வருமானம் (₹)",occ:"தொழில்",cat:"சமூக வகை",res:"பகுதி",need:"என்ன உதவி தேவை?",run:"🔍 திட்டங்களை கணிக்கவும்",t1:"🎯 கணிப்புகள்",t2:"💬 கேளுங்கள் / உரையாடல்",t3:"🔬 மீட்பு ஆய்வு",t4:"📚 ஆவணம் சேர்",t5:"⚙️ API அமைப்பு",syn:"🤖 பதில் (மீட்கப்பட்ட பகுதிகளை ஆதாரமாகக் கொண்டது)",chatHelp:"எந்த திட்டம் பற்றியும் (தகுதி, பலன்கள், ஆவணங்கள், விண்ணப்ப முறை) கேளுங்கள், அல்லது சாதாரணமாக உரையாடுங்கள். கீழே உள்ள கேள்விகளை முயற்சிக்கவும்.",send:"அனுப்பு",i1:"1. கேள்வி விரிவாக்கம்",i1n:"உங்கள் விவரமும் தேவையும் சொற்களாகப் பிரிக்கப்பட்டு, ஒத்த சொற்களுடன் விரிவாக்கப்படும் (API key இருந்தால் embedding ஆகவும்).",i2:"2. மீட்கப்பட்ட பகுதிகள் (கலப்பு மதிப்பெண்)",i3:"3. உருவாக்கிக்கு அனுப்பப்பட்ட prompt",dn:"திட்டத்தின் பெயர்",dinc:"அதிகபட்ச வருமானம் (₹, 0 = வரம்பு இல்லை)",dt:"திட்ட விவரம் (பகுதிகளை வெற்று வரியால் பிரிக்கவும்)",dadd:"➕ பிரித்து சேர்",kbList:"சேர்க்கப்பட்ட திட்டங்கள்",apiT:"உருவாக்கி & embedding அமைப்புகள்",apiHelp:"Key இல்லையென்றால் முழுவதும் offline (TF-IDF தேடல் + வார்ப்புரு பதில்). Key இருந்தால் dense embeddings மூலம் தேடலும், LLM மூலம் நீங்கள் தேர்ந்த மொழியில் பதிலும் வரும். Key நினைவகத்தில் மட்டுமே இருக்கும்.",prov:"வழங்குநர்",save:"சேமித்து மீண்டும் index செய்",chatHi:"வணக்கம்! எந்த அரசு திட்டம் பற்றியும் கேளுங்கள், அல்லது சாதாரணமாக உரையாடுங்கள்.",ph:"எ.கா., பயிர் காப்பீடு, உதவித்தொகை, தொழில் கடன்…"}
+};
+const OPT={
+ gender:[["any","Prefer not to say","சொல்ல விரும்பவில்லை"],["female","Female","பெண்"],["male","Male","ஆண்"],["other","Other","மற்றவை"]],
+ occ:[["farmer","Farmer","விவசாயி"],["student","Student","மாணவர்"],["business","Small business / Artisan","சிறு தொழில் / கைவினைஞர்"],["unemployed","Unemployed","வேலை தேடுபவர்"],["salaried","Salaried / Worker","ஊழியர் / தொழிலாளி"],["retired","Retired / Elderly","ஓய்வு / முதியவர்"]],
+ cat:[["general","General","பொது"],["obc","OBC","பிசி/எம்பிசி (OBC)"],["sc","SC","எஸ்சி"],["st","ST","எஸ்டி"],["ews","EWS","EWS"]],
+ res:[["rural","Rural","கிராமம்"],["urban","Urban","நகரம்"]]
+};
+const FLAGS=[["bpl","BPL / Ration card","வறுமைக் கோட்டுக்குக் கீழ் / ரேஷன் அட்டை"],["land","Cultivates own land","சொந்த நிலம் உள்ளது"],["dis","Person with disability","மாற்றுத்திறனாளி"],["nohouse","No pucca house","கான்கிரீட் வீடு இல்லை"]];
+const QCHIPS={
+ en:["What documents are needed for PM-KISAN?","Tell me about Mudra loan","Which scheme suits me?","Who can get Ayushman Bharat?","How to apply for PM Awas Yojana?"],
+ ta:["PM-KISAN-க்கு என்ன ஆவணங்கள் தேவை?","முத்ரா கடன் பற்றி சொல்லுங்கள்","எனக்கு எந்த திட்டம் பொருந்தும்?","ஆயுஷ்மான் பாரத் தகுதி என்ன?","PM Awas Yojana-க்கு எப்படி விண்ணப்பிப்பது?"]};
+const PERSONAS={
+ farmer:["🌾 Farmer","🌾 விவசாயி",{age:42,gender:"male",income:140000,occ:"farmer",cat:"obc",res:"rural",bpl:1,land:1,q:["Need farmer income support, crop insurance and health cover.","விவசாயி வருமான உதவி, பயிர் காப்பீடு, மருத்துவ காப்பீடு தேவை."]}],
+ student:["🎓 Girl student","🎓 மாணவி",{age:19,gender:"female",income:210000,occ:"student",cat:"ews",res:"rural",q:["Engineering girl student needing tuition scholarship and laptop support.","பொறியியல் மாணவிக்கு கல்வி உதவித்தொகை மற்றும் லேப்டாப் உதவி தேவை."]}],
+ biz:["💼 Woman entrepreneur","💼 பெண் தொழில்முனைவோர்",{age:31,gender:"female",income:320000,occ:"business",cat:"general",res:"urban",q:["Collateral-free business loan for my tailoring boutique.","என் தையல் கடைக்கு அடமானம் இல்லாத தொழில் கடன் வேண்டும்."]}],
+ senior:["👴 Senior","👴 முதியவர்",{age:72,gender:"male",income:80000,occ:"retired",cat:"sc",res:"rural",bpl:1,nohouse:1,q:["Old age pension, cashless hospital cover and a pucca house.","முதியோர் ஓய்வூதியம், மருத்துவமனை காப்பீடு, வீடு தேவை."]}]
+};
+
+/* ============ 2. Knowledge base ============ */
+const SCHEMES=[
+{id:"pm-kisan",n:"PM-KISAN",ta:"பிஎம்-கிசான் (விவசாயி சம்மான் நிதி)",sec:"Agriculture",o:["farmer"],land:1,a:[18,110],u:"https://pmkisan.gov.in",
+ O:"Direct income support of Rs. 6,000 per year in three installments of Rs. 2,000 to landholding farmer families.",E:"Landholding farmer family with land in state records. Institutional landholders, government officers and income tax payers are excluded.",B:"DBT of Rs. 6,000 yearly into the Aadhaar-seeded bank account for farm inputs and household needs.",D:"Aadhaar, land records (patta/RoR), bank passbook linked with Aadhaar, e-KYC."},
+{id:"pmfby",n:"PM Fasal Bima Yojana (PMFBY)",ta:"பிரதமர் பயிர் காப்பீட்டுத் திட்டம்",sec:"Agriculture",o:["farmer"],a:[18,110],u:"https://pmfby.gov.in",
+ O:"Crop insurance against yield loss from drought, floods, pests, natural calamities and post-harvest losses.",E:"All farmers growing notified crops in notified areas, including sharecroppers and tenants. Voluntary for loanee and non-loanee farmers.",B:"Farmer premium only 2% for Kharif, 1.5% for Rabi, 5% for commercial crops; rest subsidised by Centre and State.",D:"Aadhaar, land possession or tenancy proof, sowing declaration, bank details."},
+{id:"pmay",n:"PM Awas Yojana (Housing for All)",ta:"பிரதமர் வீட்டு வசதித் திட்டம்",sec:"Housing",nh:1,inc:600000,a:[18,110],u:"https://pmaymis.gov.in",
+ O:"Financial assistance to build or upgrade a pucca house with toilet, electricity and clean cooking fuel.",E:"Houseless families or those in kutcha houses with no pucca house in India. Priority to BPL, SC/ST, women-headed households and EWS/LIG up to Rs. 6 lakh income.",B:"Rs. 1.20-1.30 lakh in rural areas plus MGNREGA wages, or subsidy up to Rs. 2.50 lakh in urban areas.",D:"Aadhaar, income certificate, ration card or no-pucca-house affidavit, bank details."},
+{id:"pmjay",n:"Ayushman Bharat PM-JAY",ta:"ஆயுஷ்மான் பாரத் மருத்துவக் காப்பீடு",sec:"Healthcare",bpl:1,inc:250000,a:[0,110],u:"https://pmjay.gov.in",
+ O:"Cashless hospitalisation cover at empanelled public and private hospitals.",E:"Economically vulnerable families (SECC), BPL/Antyodaya ration card holders, unorganised workers and all senior citizens aged 70+.",B:"Cashless cover of Rs. 5 lakh per family per year for 1,900+ procedures including pre and post hospitalisation.",D:"Aadhaar, ration card or family ID letter, mobile number for e-KYC."},
+{id:"mudra",n:"PM Mudra Yojana (PMMY)",ta:"பிரதமர் முத்ரா கடன் திட்டம்",sec:"Entrepreneurship",o:["business","unemployed","farmer"],a:[18,65],u:"https://www.mudra.org.in",
+ O:"Collateral-free micro and small business loans for non-farm income-generating enterprises.",E:"Indian citizen aged 18-65 with a viable business plan for a shop, artisan unit, food processing or service startup and no bank default.",B:"Shishu up to Rs. 50,000; Kishore Rs. 50,001-5 lakh; Tarun Rs. 5-10 lakh; Tarun Plus up to Rs. 20 lakh.",D:"Aadhaar/PAN, residence proof, business plan or machinery quotation, caste certificate if applicable, 6-month bank statement."},
+{id:"standup",n:"Stand-Up India",ta:"ஸ்டாண்ட்-அப் இந்தியா (பெண்கள், எஸ்சி/எஸ்டி)",sec:"Entrepreneurship",o:["business","unemployed"],g:["female"],sc:1,a:[18,65],u:"https://www.standupmitra.in",
+ O:"Bank loans for greenfield enterprises set up by women and SC/ST entrepreneurs.",E:"Age 18+, woman entrepreneur or SC/ST, setting up a first-time enterprise in manufacturing, services or trading.",B:"Composite loan of Rs. 10 lakh to Rs. 1 crore covering up to 85% of project cost, with RuPay card and credit guarantee.",D:"Aadhaar/PAN, caste certificate (SC/ST), project report, Udyam registration, premises proof."},
+{id:"nsp",n:"National Scholarship Portal (Post-Matric / Merit-cum-Means)",ta:"தேசிய உதவித்தொகை தளம்",sec:"Education",o:["student"],inc:250000,a:[15,35],u:"https://scholarships.gov.in",
+ O:"Centralised scholarships for tuition and maintenance for Class 11-12, UG, PG and professional courses.",E:"Students in recognised institutions with 50%+ marks in the previous exam and family income below Rs. 2.5 lakh (up to Rs. 8 lakh for some EWS/OBC schemes).",B:"Tuition fee reimbursement plus monthly allowance of Rs. 500-1,200 and book allowance paid to the student's bank account.",D:"Aadhaar, income certificate, caste/EWS certificate, last marksheet, bonafide certificate, bank passbook."},
+{id:"pragati",n:"AICTE Pragati Scholarship for Girls",ta:"AICTE பிரகதி மாணவியர் உதவித்தொகை",sec:"Education",o:["student"],g:["female"],inc:800000,a:[16,30],u:"https://scholarships.gov.in",
+ O:"Technical education scholarship for girls admitted t
